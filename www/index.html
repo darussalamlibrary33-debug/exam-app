@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wafy Examination Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  
+  <style>
+    :root {
+      --primary-color: #1e3a8a;
+      --primary-hover: #1e40af;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body { 
+      background-color: var(--bg-color); 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+      color: var(--text-main);
+      user-select: none; 
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-y;
+      letter-spacing: -0.011em;
+    }
+
+    .main-wrapper { max-width: 900px; margin: 0 auto; padding: 0 12px; }
+
+    .card { 
+      background-color: var(--card-bg); 
+      border-radius: 14px; 
+      border: 1px solid var(--border-color); 
+      box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+    }
+
+    .app-header {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      border-radius: 14px;
+    }
+
+    .portal-title {
+      font-weight: 800;
+      color: var(--primary-color);
+      font-size: 1.65rem;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+
+    .btn-primary:hover, .btn-primary:focus {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-outline-dark, .btn-warning, .btn-secondary, .btn-info, .btn-success {
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .form-control, .form-select {
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      font-size: 0.95rem;
+      padding: 9px 12px;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .sticky-timer { position: sticky; top: 12px; z-index: 100; }
+
+    .option-card {
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      background-color: #ffffff;
+    }
+
+    .option-card:hover { background-color: #f8fafc; border-color: #94a3b8; transform: translateY(-1px); }
+    .option-card.selected { border-color: var(--primary-color); background-color: #eff6ff; box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08); }
+    .option-card input { margin-right: 14px; transform: scale(1.25); }
+    
+    .palette-btn {
+      width: 38px;
+      height: 38px;
+      margin: 2.5px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .palette-btn.status-unanswered { background-color: #f1f5f9; color: #475569; }
+    .palette-btn.status-answered { background-color: #10b981; color: #ffffff; border-color: #059669; }
+    .palette-btn.status-skipped { background-color: #f59e0b; color: #ffffff; border-color: #d97706; }
+    .palette-btn.active-current { outline: 3px solid var(--primary-color); outline-offset: 1px; }
+    
+    .arabic-text {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .badge { font-weight: 600; letter-spacing: 0.02em; }
+
+    @media print {
+      body { background-color: #fff; }
+      .no-print { display: none !important; }
+      .page-break { page-break-after: always; break-after: page; }
+      .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body class="py-3" oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
+  <div class="main-wrapper">
+
+    <!-- Top Navigation Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-dark px-3 py-2 rounded-pill font-monospace" style="font-size: 12px;">OFFICIAL PORTAL</span>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-warning btn-sm shadow-sm" onclick="showTeacherLoginModal()">
+          ✏️ Teacher Mark Entry
+        </button>
+        <button class="btn btn-outline-dark btn-sm shadow-sm" onclick="showAdminModal()">
+          Admin Desk
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Title Card -->
+    <div id="mainHeaderCard" class="card app-header p-4 mb-3 text-center no-print">
+      <h3 class="portal-title" id="portalMainHeading">Wafy Examination Portal</h3>
+      <p class="text-muted small mb-0 mt-1" id="portalSubHeading">Centralized Digital Assessment & Academic Register</p>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="initialLoader" class="card p-5 text-center mb-4 no-print">
+      <div class="spinner-border text-primary mx-auto mb-3" role="status"></div>
+      <h6 class="fw-bold text-secondary mb-0">Connecting to Examination Server...</h6>
+    </div>
+
+    <!-- Deactivated Notice Card -->
+    <div id="deactivatedCard" class="card p-4 text-center mb-4 border-top border-4 border-danger no-print" style="display: none;">
+      <h5 class="fw-bold text-danger mb-2">Examination Portal Inactive</h5>
+      <div class="alert alert-warning py-2 fw-semibold mb-2">
+        Currently, no examination sessions are open.
+      </div>
+      <p class="text-muted small mb-0">The examination session is currently offline. Please wait for scheduled commencement or contact the test administrator.</p>
+    </div>
+
+    <!-- Student Registration Form -->
+    <div id="studentCard" class="card p-4 mb-4 no-print" style="display: none;">
+      <h5 class="fw-bold mb-3 text-dark">Candidate Authentication</h5>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small text-secondary">Academic Level</label>
+          <select id="studentClass" class="form-select" onchange="onClassChange()" required>
+            <option value="">-- Select Class --</option>
+            <option value="Class 1">Thamheediyya 1</option>
+            <option value="Class 2">Thamheediyya 2</option>
+            <option value="Class 3">Aliya 3</option>
+            <option value="Class 4">Aliya 4</option>
+            <option value="Class 5">Aliya 5</option>
+            <option value="Class 6">Aliya 6</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small text-secondary">Candidate Name</label>
+          <select id="studentNameSelect" class="form-select" onchange="onStudentSelectChange()" required disabled>
+            <option value="">-- Choose Class First --</option>
+          </select>
+          <input type="hidden" id="studentName">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small text-secondary">CIC / Admission No</label>
+          <input type="text" id="cicNumber" class="form-control" placeholder="Automatic Verification" readonly required style="background-color: #f8fafc;">
+        </div>
+      </div>
+      
+      <div id="classSubjectBadge" class="mt-3 p-2 bg-light border rounded text-center fw-semibold text-primary" style="display: none;"></div>
+
+      <div class="alert alert-light border py-2 mt-3 small text-secondary d-flex align-items-center gap-2">
+        <span class="fs-5">🛡️</span>
+        <div>
+          <b>Security Compliance:</b> Forced fullscreen mode is active. Tab switching, minimized window, or opening notifications will trigger security warnings and auto-terminate after 2 infractions.
+        </div>
+      </div>
+      <button id="startExamBtn" class="btn btn-primary w-100 py-2 fw-bold mt-2" onclick="validateAndStart()" disabled>Begin Examination (Enter Fullscreen)</button>
+    </div>
+
+    <!-- Sticky Timer Bar & Red Alert -->
+    <div id="timerContainer" class="sticky-timer mb-3 no-print" style="display: none;">
+      <div class="card px-3 py-2 bg-dark text-white d-flex flex-row justify-content-between align-items-center shadow-sm mb-2">
+        <span class="small text-warning fw-semibold font-monospace" id="examModeLabel">● PROCTORED ACTIVE SESSION</span>
+        <div class="d-flex align-items-center gap-2">
+          <span class="small text-muted">Time Remaining:</span>
+          <span id="timerDisplay" class="badge bg-danger fs-6 font-monospace px-3 py-1">01:00:00</span>
+        </div>
+      </div>
+      <div id="liveMalpracticeAlert" class="alert alert-danger py-2 px-3 fw-bold text-center shadow-sm" style="display: none; border-left: 5px solid #b91c1c;">
+        🚨 PROCTOR WARNING (Infraction 1/2): Screen exit, app minimization, or notification pull detected! A second violation will permanently TERMINATE this exam.
+      </div>
+    </div>
+
+    <!-- Exam Interface -->
+    <div id="quizContainer" class="no-print" style="display: none;">
+      <div class="card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold text-secondary mb-0" id="examSubjectTitle">Examination</h6>
+          <button type="button" class="btn btn-danger btn-sm fw-bold px-3 shadow-sm" onclick="showOfficialModal()">
+            Submit Assessment 🏁
+          </button>
+        </div>
+        <div class="small d-flex gap-2 mb-2" style="font-size: 11px;">
+          <span><span class="badge bg-success">&nbsp;</span> Answered</span>
+          <span><span class="badge bg-warning text-dark">&nbsp;</span> Skipped</span>
+          <span><span class="badge bg-secondary">&nbsp;</span> Unanswered</span>
+        </div>
+        <div id="paletteButtonsContainer" class="d-flex flex-wrap pt-1"></div>
+      </div>
+
+      <div class="card p-4 mb-4 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+          <span class="badge bg-primary fs-6" id="questionCounterBadge">Question 1</span>
+          <span class="badge bg-light text-dark border" id="questionMarkBadge">1.0 Mark</span>
+        </div>
+
+        <h5 class="fw-bold mb-4 arabic-text" id="currentQuestionTitle">Loading question content...</h5>
+        <div id="currentOptionsList"></div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+          <button type="button" class="btn btn-outline-warning text-dark fw-bold px-3" onclick="handleSkipQuestion()">
+            Skip Question
+          </button>
+          <button type="button" class="btn btn-primary fw-bold px-4" id="nextSaveBtn" onclick="handleSaveAndNext()">
+            Save & Next ➡️
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Result Section -->
+    <div id="resultContainer" class="no-print" style="display: none;">
+      <div class="card p-4 text-center mb-4 border-top border-4 border-success shadow-sm">
+        <div class="mb-2">
+          <span class="badge bg-success-subtle text-success border border-success px-3 py-1 rounded-pill" id="resultStatusBadge">Evaluation Finalized</span>
+        </div>
+        <h3 class="fw-bold text-success mb-2" id="resultHeading">Examination Successfully Submitted</h3>
+        <p class="text-danger fw-bold mb-2 small" id="violationNotice" style="display: none;">
+          ⚠️ Examination was prematurely locked and submitted due to security proctoring violations.
+        </p>
+        <p class="text-secondary small mb-3" id="studentDetailsDisplay"></p>
+        
+        <div class="row g-2 my-2 justify-content-center">
+          <div class="col-6">
+            <div class="p-3 bg-light rounded-3 border">
+              <span class="text-muted fw-semibold small d-block mb-1">FINAL SCORE</span>
+              <h2 id="scoreNumber" class="fw-bold text-primary mb-0"></h2>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 bg-light rounded-3 border">
+              <span class="text-muted fw-semibold small d-block mb-1">PERCENTAGE</span>
+              <h2 id="percentNumber" class="fw-bold text-success mb-0"></h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-secondary mt-2 mb-0" id="resultFootnote">
+          <p class="mb-0 small text-muted">Your response log has been verified and permanently recorded to the central register. Re-entry is restricted.</p>
+        </div>
+        <button id="demoExitBtn" class="btn btn-dark btn-sm mt-3 fw-bold" style="display: none;" onclick="location.reload()">Exit Verification Session</button>
+      </div>
+
+      <div class="card p-4 shadow-sm mb-4" id="candidateReviewCard">
+        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+          <h5 class="fw-bold text-dark mb-0">📑 Evaluated Answer Sheet (Review)</h5>
+          <span class="badge bg-primary">Full Performance Breakdown</span>
+        </div>
+        <div id="candidateReviewContainer"></div>
+      </div>
+    </div>
+
+    <!-- TEACHER MARK ENTRY DESK -->
+    <div id="teacherContainer" class="no-print" style="display: none;">
+      <div class="card p-3 mb-3 border-start border-4 border-warning shadow-sm">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="fw-bold mb-1" id="loggedTeacherName">Teacher Assessment Register</h5>
+            <span class="text-muted small">Select your designated class and enter student grades directly into the master spreadsheet.</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="exitTeacherDesk()">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="card p-3 mb-3">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-8">
+            <label class="form-label fw-bold small text-secondary">Allocated Subject & Class Module:</label>
+            <select id="teacherSubjectSelect" class="form-select" onchange="onTeacherSubjectChange()">
+              <option value="">-- Select Assigned Subject --</option>
+            </select>
+          </div>
+          <div class="col-md-4 text-end pt-md-4">
+            <button class="btn btn-success fw-bold w-100" id="saveMarksBtn" onclick="submitTeacherMarks()" disabled>
+              💾 Commit Marks to Sheet
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-3" id="teacherTableCard" style="display: none;">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold text-primary mb-0" id="teacherSheetTitle">Candidate Roster</h6>
+          <span class="badge bg-secondary" id="teacherStudentCount">0 Candidates</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle" style="font-size: 14px;">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 60px;">Sl No</th>
+                <th style="width: 130px;">CIC Number</th>
+                <th>Candidate Name</th>
+                <th style="width: 150px;">Status</th>
+                <th style="width: 140px;">Score / Marks</th>
+              </tr>
+            </thead>
+            <tbody id="teacherMarksTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN SECTION / DASHBOARD -->
+    <div id="adminContainer" class="no-print" style="display: none;">
+      <div class="card p-3 mb-3 border-start border-4 border-warning shadow-sm">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h6 class="fw-bold text-dark mb-1">🧪 Faculty Verification Preview</h6>
+            <p class="text-muted small mb-0">Preview exam directly for any class without recording data to the sheet.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-warning btn-sm fw-bold" onclick="startAdminDemo()">
+              📝 Preview Exam Session
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-3 mb-3 border-start border-4 border-primary">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="fw-bold mb-1">Portal Access Control</h6>
+            <p class="text-muted mb-0 small">Operational Status: <strong id="adminExamStatusLabel" class="text-success">ACTIVE</strong></p>
+          </div>
+          <div class="d-flex gap-2">
+            <button id="activateBtn" class="btn btn-success btn-sm fw-bold" onclick="updateExamAccess(true)">Open Portal</button>
+            <button id="deactivateBtn" class="btn btn-danger btn-sm fw-bold" onclick="updateExamAccess(false)">Close Portal</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <h5 class="fw-bold text-primary mb-0">Central Administration Desk</h5>
+            <span class="badge bg-success" id="liveSyncBadge">● LIVE SYNC ACTIVE</span>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-primary btn-sm fw-bold" onclick="fetchAdminData()">🔄 Refresh Live</button>
+            <button class="btn btn-secondary btn-sm" onclick="exitAdmin()">Return to Portal</button>
+          </div>
+        </div>
+        
+        <div class="row g-2 align-items-end">
+          <div class="col-12 col-md-4">
+            <label class="form-label fw-bold small text-secondary">Filter Submissions:</label>
+            <select id="adminSelectClass" class="form-select form-select-sm" onchange="fetchAdminData()">
+              <option value="ALL" selected>All Classes (Full Submissions)</option>
+              <option value="Class 1">Thamheediyya 1</option>
+              <option value="Class 2">Thamheediyya 2</option>
+              <option value="Class 3">Aliya 3</option>
+              <option value="Class 4">Aliya 4</option>
+              <option value="Class 5">Aliya 5</option>
+              <option value="Class 6">Aliya 6</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-8 d-flex flex-wrap gap-2">
+            <button class="btn btn-dark btn-sm fw-bold flex-fill" onclick="downloadTodayFullResultCSV()">
+              📥 Download Today's Full Result (CSV)
+            </button>
+            <button class="btn btn-success btn-sm fw-bold flex-fill" onclick="downloadClassMarklistCSV()">
+              📥 Export Filtered (CSV)
+            </button>
+            <button class="btn btn-danger btn-sm fw-bold flex-fill" onclick="prepareMergedAnswerSheets()">
+              🖨️ PDF Scripts
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0" id="adminTableHeading">Candidate Performance Log</h6>
+          <span class="badge bg-secondary">Total Submissions: <span id="adminSubCount">0</span></span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover table-bordered table-sm align-middle" style="font-size: 13px;">
+            <thead class="table-light">
+              <tr>
+                <th>CIC No</th>
+                <th>Candidate Name</th>
+                <th>Class</th>
+                <th>Score</th>
+                <th>Session Status</th>
+                <th>Timestamp</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <tr><td colspan="7" class="text-center text-muted">Retrieving candidate records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="mergedPrintContainer" style="display: none;"></div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal fade" id="submitConfirmModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h6 class="modal-title fw-bold">Confirm Final Submission</h6>
+        </div>
+        <div class="modal-body p-3">
+          <p class="small mb-2 text-secondary">Please review your response summary prior to finalizing:</p>
+          <div class="card bg-light p-2 mb-2 small">
+            <div class="d-flex justify-content-between py-1">
+              <span>Total Questions:</span>
+              <strong id="modalTotalQ">0</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 text-success">
+              <span>Attempted:</span>
+              <strong id="modalAnsweredQ">0</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 text-danger">
+              <span>Skipped / Unanswered:</span>
+              <strong id="modalSkippedQ">0</strong>
+            </div>
+          </div>
+          <p class="small text-muted mb-0">Are you confident you want to finalize and lock your examination?</p>
+        </div>
+        <div class="modal-footer p-2">
+          <button type="button" class="btn btn-secondary btn-sm" id="modalReviewBtn" onclick="reviewRemainingSkipped()">Review Skipped</button>
+          <button type="button" class="btn btn-success btn-sm fw-bold px-3" onclick="confirmFinalSubmit()">Commit Submission</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="teacherLoginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h6 class="modal-title fw-bold text-dark">Teacher Authentication</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Teacher Username</label>
+            <input type="text" id="teacherUser" class="form-control form-control-sm" placeholder="e.g. shareef, muhsin, etc.">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Password</label>
+            <input type="password" id="teacherPass" class="form-control form-control-sm" placeholder="Enter security credentials">
+          </div>
+          <div id="teacherLoginErr" class="text-danger small mb-2" style="display:none;"></div>
+          <button class="btn btn-warning btn-sm w-100 fw-bold" id="teacherLoginSubmitBtn" onclick="processTeacherLogin()">Sign In to Register</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="adminLoginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">Administrator Credentials</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label small text-secondary">Administrator User ID</label>
+            <input type="text" id="adminUser" class="form-control form-control-sm" placeholder="Enter admin ID">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small text-secondary">Password</label>
+            <input type="password" id="adminPass" class="form-control form-control-sm" placeholder="Enter password">
+          </div>
+          <div id="adminLoginErr" class="text-danger small mb-2" style="display:none;"></div>
+          <button class="btn btn-primary btn-sm w-100 fw-bold" id="adminLoginSubmitBtn" onclick="processAdminLogin()">Authenticate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ⚠️ നിങ്ങളുടെ Google Apps Script Web App URL താഴെ പേസ്റ്റ് ചെയ്യുക:
+    const API_URL = "https://script.google.com/macros/s/AKfycbzypBPukxo2qggwri8GDX7vLmUayf7vsQS2UdaUyLF4hdR6hvotMEXtCsamYPHbfRyO_Q/exec";
+
+    // API Bridge Function (replaces google.script.run for Mobile App)
+    async function callServerAPI(action, payload = {}) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, ...payload })
+      });
+      return await response.json();
+    }
+
+    var allStudentsDirectory = {};
+    var examConfig = { activeClass: "ALL", subjectTitle: "General Examination", durationMinutes: 60 };
+    var studentQuestions = [];
+    var userAnswers = {};
+    var questionStatus = {};
+    var currentIndex = 0;
+
+    var timerInterval = null;
+    var timeRemaining = 0;
+    var currentAdminClassData = [];
+    var currentStudent = {};
+    var isExamActive = false;
+    var isSubmitted = false;
+    var malpracticeCount = 0;
+    var isPortalActive = true;
+    var isDemoMode = false;
+    var initialScreenHeight = 0;
+    var initialScreenWidth = 0;
+
+    var currentTeacherData = null;
+    var currentTeacherStudents = [];
+    var adminAutoSyncTimer = null;
+
+    var confirmModal = new bootstrap.Modal(document.getElementById('submitConfirmModal'));
+    var adminModal = new bootstrap.Modal(document.getElementById('adminLoginModal'));
+    var teacherModal = new bootstrap.Modal(document.getElementById('teacherLoginModal'));
+
+    window.addEventListener("DOMContentLoaded", async function() {
+      try {
+        const initData = await callServerAPI("getInitialData");
+        document.getElementById('initialLoader').style.display = 'none';
+        isPortalActive = initData.status;
+        allStudentsDirectory = initData.students || {};
+        if (initData.config) {
+          examConfig = initData.config;
+          document.getElementById('portalSubHeading').innerText = examConfig.subjectTitle;
+        }
+        applyPortalStatusUI(isPortalActive);
+      } catch (err) {
+        document.getElementById('initialLoader').innerHTML = '<div class="text-danger fw-bold">Network Error: Unable to connect to server. Check internet connection.</div>';
+      }
+    });
+
+    function applyPortalStatusUI(active) {
+      if (!active) {
+        document.getElementById('studentCard').style.display = 'none';
+        document.getElementById('deactivatedCard').style.display = 'block';
+      } else {
+        document.getElementById('studentCard').style.display = 'block';
+        document.getElementById('deactivatedCard').style.display = 'none';
+      }
+    }
+
+    // ---------------- TEACHER ACTIONS ----------------
+    function showTeacherLoginModal() {
+      document.getElementById('teacherLoginErr').style.display = 'none';
+      teacherModal.show();
+    }
+
+    async function processTeacherLogin() {
+      var u = document.getElementById('teacherUser').value.trim();
+      var p = document.getElementById('teacherPass').value.trim();
+      var btn = document.getElementById('teacherLoginSubmitBtn');
+      btn.disabled = true; btn.innerText = "Signing in...";
+
+      try {
+        var res = await callServerAPI("verifyTeacherLogin", { username: u, password: p });
+        if (res.success) {
+          teacherModal.hide();
+          currentTeacherData = res;
+          openTeacherDesk();
+        } else {
+          var err = document.getElementById('teacherLoginErr');
+          err.innerText = res.message;
+          err.style.display = 'block';
+        }
+      } catch (e) {
+        alert("Connection error!");
+      }
+      btn.disabled = false; btn.innerText = "Sign In to Register";
+    }
+
+    function openTeacherDesk() {
+      document.getElementById('mainHeaderCard').style.display = 'none';
+      document.getElementById('studentCard').style.display = 'none';
+      document.getElementById('deactivatedCard').style.display = 'none';
+      document.getElementById('quizContainer').style.display = 'none';
+      document.getElementById('resultContainer').style.display = 'none';
+      document.getElementById('adminContainer').style.display = 'none';
+      document.getElementById('teacherContainer').style.display = 'block';
+
+      document.getElementById('loggedTeacherName').innerText = "👨‍🏫 Faculty: " + currentTeacherData.teacherName;
+      var subSelect = document.getElementById('teacherSubjectSelect');
+      subSelect.innerHTML = '<option value="">-- Select Assigned Subject --</option>';
+
+      currentTeacherData.subjects.forEach(function(sub, idx) {
+        subSelect.innerHTML += '<option value="' + idx + '">' + sub.label + '</option>';
+      });
+
+      document.getElementById('teacherTableCard').style.display = 'none';
+      document.getElementById('saveMarksBtn').disabled = true;
+    }
+
+    function exitTeacherDesk() {
+      document.getElementById('teacherContainer').style.display = 'none';
+      document.getElementById('mainHeaderCard').style.display = 'block';
+      applyPortalStatusUI(isPortalActive);
+    }
+
+    async function onTeacherSubjectChange() {
+      var selVal = document.getElementById('teacherSubjectSelect').value;
+      if (selVal === "") {
+        document.getElementById('teacherTableCard').style.display = 'none';
+        document.getElementById('saveMarksBtn').disabled = true;
+        return;
+      }
+
+      var selectedSub = currentTeacherData.subjects[parseInt(selVal)];
+      document.getElementById('teacherSheetTitle').innerText = selectedSub.label;
+      document.getElementById('teacherMarksTableBody').innerHTML = '<tr><td colspan="5" class="text-center text-muted">Retrieving candidate rosters...</td></tr>';
+      document.getElementById('teacherTableCard').style.display = 'block';
+      document.getElementById('saveMarksBtn').disabled = true;
+
+      var students = await callServerAPI("getTeacherClassStudentMarks", { className: selectedSub.className, colName: selectedSub.colName });
+      currentTeacherStudents = students;
+      document.getElementById('teacherStudentCount').innerText = students.length + " Candidates";
+      var tbody = document.getElementById('teacherMarksTableBody');
+      tbody.innerHTML = '';
+
+      students.forEach(function(s, idx) {
+        var tr = document.createElement('tr');
+        var rawVal = (s.mark !== undefined && s.mark !== null) ? s.mark.toString().trim() : "";
+        var currentStatus = (rawVal === "AB") ? "AB" : (rawVal === "OC" ? "OC" : "MARKS");
+        var isReadOnly = (currentStatus !== "MARKS");
+
+        tr.innerHTML = '<td>' + (idx + 1) + '</td>' +
+                       '<td><strong>' + s.cic + '</strong></td>' +
+                       '<td>' + s.name + '</td>' +
+                       '<td>' +
+                       '<select class="form-select form-select-sm fw-semibold" onchange="onStudentStatusChange(this, \'' + s.cic + '\')">' +
+                       '<option value="MARKS"' + (currentStatus === "MARKS" ? ' selected' : '') + '>Mark Entry</option>' +
+                       '<option value="AB"' + (currentStatus === "AB" ? ' selected' : '') + ' class="text-danger">Absent (AB)</option>' +
+                       '<option value="OC"' + (currentStatus === "OC" ? ' selected' : '') + ' class="text-warning">Offcourse (OC)</option>' +
+                       '</select>' +
+                       '</td>' +
+                       '<td>' +
+                       '<input type="text" class="form-control form-control-sm text-center fw-bold teacher-mark-input" ' +
+                       'id="input_mark_' + s.cic + '" data-cic="' + s.cic + '" value="' + rawVal + '" ' +
+                       'placeholder="Max ' + selectedSub.max + '" ' + (isReadOnly ? 'readonly style="background-color: #fee2e2; color: #b91c1c;"' : '') + '>' +
+                       '</td>';
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('saveMarksBtn').disabled = false;
+    }
+
+    function onStudentStatusChange(selectElem, cic) {
+      var markInput = document.getElementById('input_mark_' + cic);
+      var status = selectElem.value;
+
+      if (status === "AB" || status === "OC") {
+        markInput.value = status;
+        markInput.readOnly = true;
+        markInput.style.backgroundColor = status === "AB" ? "#fee2e2" : "#fef3c7";
+        markInput.style.color = status === "AB" ? "#b91c1c" : "#b45309";
+      } else {
+        if (markInput.value === "AB" || markInput.value === "OC") markInput.value = "";
+        markInput.readOnly = false;
+        markInput.style.backgroundColor = "#ffffff";
+        markInput.style.color = "#0f172a";
+        markInput.focus();
+      }
+    }
+
+    async function submitTeacherMarks() {
+      var selVal = document.getElementById('teacherSubjectSelect').value;
+      if (selVal === "") return;
+
+      var selectedSub = currentTeacherData.subjects[parseInt(selVal)];
+      var inputs = document.querySelectorAll('.teacher-mark-input');
+      var marksPayload = [];
+
+      inputs.forEach(function(inp) {
+        marksPayload.push({ cic: inp.getAttribute('data-cic'), mark: inp.value.trim() });
+      });
+
+      var saveBtn = document.getElementById('saveMarksBtn');
+      saveBtn.disabled = true;
+      saveBtn.innerText = "Syncing with Database...";
+
+      var res = await callServerAPI("saveTeacherMarks", { className: selectedSub.className, colName: selectedSub.colName, marksData: marksPayload });
+      alert(res.message);
+      saveBtn.disabled = false;
+      saveBtn.innerText = "💾 Commit Marks to Sheet";
+    }
+
+    // ---------------- CANDIDATE PORTAL & CLASS FILTER ----------------
+    function onClassChange() {
+      var cls = document.getElementById('studentClass').value;
+      var nameSelect = document.getElementById('studentNameSelect');
+      var badge = document.getElementById('classSubjectBadge');
+      var cicInput = document.getElementById('cicNumber');
+      var studentNameHidden = document.getElementById('studentName');
+      var startBtn = document.getElementById('startExamBtn');
+
+      studentNameHidden.value = "";
+      cicInput.value = "";
+
+      if (!cls) {
+        nameSelect.disabled = true;
+        nameSelect.innerHTML = '<option value="">-- Choose Class First --</option>';
+        badge.style.display = 'none';
+        startBtn.disabled = true;
+        return;
+      }
+
+      badge.innerHTML = 'Selected Module: <b>' + cls + ' — ' + examConfig.subjectTitle + '</b>';
+      badge.style.display = 'block';
+      startBtn.disabled = false;
+
+      var students = allStudentsDirectory[cls] || [];
+      if (students.length === 0) {
+        nameSelect.innerHTML = '<option value="">-- No candidates found --</option>';
+        nameSelect.disabled = true;
+        return;
+      }
+
+      var optionsHtml = '<option value="">-- Select Your Identity --</option>';
+      for (var i = 0; i < students.length; i++) {
+        optionsHtml += '<option value="' + students[i].cic + '" data-name="' + students[i].name + '">' + students[i].name + ' (' + students[i].cic + ')</option>';
+      }
+      nameSelect.innerHTML = optionsHtml;
+      nameSelect.disabled = false;
+    }
+
+    function onStudentSelectChange() {
+      var sel = document.getElementById('studentNameSelect');
+      var cicInput = document.getElementById('cicNumber');
+      var studentNameHidden = document.getElementById('studentName');
+
+      if (sel.selectedIndex > 0) {
+        var selectedOpt = sel.options[sel.selectedIndex];
+        cicInput.value = sel.value;
+        studentNameHidden.value = selectedOpt.getAttribute('data-name');
+      } else {
+        cicInput.value = '';
+        studentNameHidden.value = '';
+      }
+    }
+
+    function shuffleArray(array) {
+      var arr = array.slice();
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function requestMobileFullscreen() {
+      var elem = document.documentElement;
+      if (elem.requestFullscreen) elem.requestFullscreen().catch(function(err){});
+      else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+    }
+
+    async function startAdminDemo() {
+      var cls = document.getElementById('adminSelectClass').value;
+      if (cls === "ALL") cls = "Class 5";
+
+      isDemoMode = true;
+      currentStudent = { studentClass: cls, cicNumber: "ADMIN_DEMO", name: "Administrator (Demo Preview)" };
+
+      document.getElementById('adminContainer').style.display = 'none';
+      document.getElementById('examModeLabel').innerText = "🧪 FACULTY DEMO SESSION (" + cls + ")";
+      
+      var dataObj = await callServerAPI("getQuizDataByClass", { className: cls });
+      onQuestionsLoaded(dataObj);
+    }
+
+    async function validateAndStart() {
+      isDemoMode = false;
+      var cls = document.getElementById('studentClass').value;
+      var cic = document.getElementById('cicNumber').value.trim();
+      var name = document.getElementById('studentName').value.trim();
+
+      if (!cls || !cic || !name) {
+        alert("Please select both your Class and Candidate Name.");
+        return;
+      }
+
+      var startBtn = document.getElementById('startExamBtn');
+      startBtn.disabled = true;
+      startBtn.innerText = "Verifying Candidate Record...";
+
+      currentStudent = { studentClass: cls, cicNumber: cic, name: name };
+
+      var res = await callServerAPI("checkStudentEligibility", { cicNumber: cic, studentName: name, studentClass: cls });
+      if (!res.allowed) {
+        alert(res.message);
+        startBtn.disabled = false;
+        startBtn.innerText = "Begin Examination (Enter Fullscreen)";
+        if (res.message.indexOf("closed") !== -1) applyPortalStatusUI(false);
+      } else {
+        requestMobileFullscreen();
+        document.getElementById('studentCard').style.display = 'none';
+        document.getElementById('examModeLabel').innerText = "● PROCTORED ACTIVE SESSION";
+        
+        var dataObj = await callServerAPI("getQuizDataByClass", { className: cls });
+        onQuestionsLoaded(dataObj);
+      }
+    }
+
+    function onQuestionsLoaded(dataObj) {
+      if (!dataObj.available) {
+        alert(dataObj.message);
+        location.reload();
+        return;
+      }
+
+      document.getElementById('examSubjectTitle').innerText = dataObj.title;
+      var shuffledQuestions = isDemoMode ? dataObj.questions : shuffleArray(dataObj.questions);
+
+      studentQuestions = shuffledQuestions.map(function(q) {
+        var optionKeys = ['A', 'B', 'C', 'D'];
+        var shuffledKeys = isDemoMode ? optionKeys : shuffleArray(optionKeys);
+        var mappedOptions = shuffledKeys.map(function(origKey) {
+          return { origKey: origKey, text: q.options[origKey] };
+        });
+
+        return { id: q.id, marks: q.marks || 1, question: q.question, optionsList: mappedOptions };
+      });
+
+      userAnswers = {};
+      questionStatus = {};
+      studentQuestions.forEach(function(_, idx) { questionStatus[idx] = 'unanswered'; });
+
+      currentIndex = 0;
+      timeRemaining = (dataObj.durationMinutes || 60) * 60;
+      
+      initialScreenWidth = window.screen.width || window.innerWidth;
+      initialScreenHeight = window.screen.height || window.innerHeight;
+
+      document.getElementById('timerContainer').style.display = 'block';
+      document.getElementById('quizContainer').style.display = 'block';
+
+      isExamActive = true;
+      malpracticeCount = 0;
+      startTimer();
+      
+      if (!isDemoMode) setupMobileSecurityProctor();
+      renderPalette();
+      renderCurrentQuestion();
+    }
+
+    function setupMobileSecurityProctor() {
+      document.addEventListener("visibilitychange", function() {
+        if (isExamActive && !isSubmitted && document.hidden) handleMalpracticeAttempt("Background app transition / Tab defocus");
+      });
+
+      window.addEventListener("blur", function() {
+        if (isExamActive && !isSubmitted) {
+          setTimeout(function() {
+            if (!document.hasFocus() && isExamActive && !isSubmitted) handleMalpracticeAttempt("Overlay notification shade / Modal prompt interaction");
+          }, 350);
+        }
+      });
+
+      document.addEventListener("fullscreenchange", function() {
+        if (isExamActive && !isSubmitted && !document.fullscreenElement) handleMalpracticeAttempt("Fullscreen violation / System navigation gesture");
+      });
+
+      window.addEventListener("resize", function() {
+        if (isExamActive && !isSubmitted) {
+          if (Math.abs(window.innerWidth - initialScreenWidth) > 130 || Math.abs(window.innerHeight - initialScreenHeight) > 200) {
+            handleMalpracticeAttempt("Multi-window / Split-screen presentation detected");
+          }
+        }
+      });
+    }
+
+    function handleMalpracticeAttempt(reason) {
+      if (isSubmitted || isDemoMode) return;
+      malpracticeCount++;
+
+      if (malpracticeCount === 1) {
+        document.getElementById('liveMalpracticeAlert').style.display = 'block';
+        alert("🚨 PROCTOR ALERT (Attempt 1/2):\n" + reason + "!\n\nDo NOT switch windows or access notifications! The next infraction will immediately terminate and lock this attempt.");
+        requestMobileFullscreen();
+      } else if (malpracticeCount >= 2) {
+        isSubmitted = true;
+        isExamActive = false;
+        clearInterval(timerInterval);
+        document.getElementById('violationNotice').style.display = 'block';
+        alert("🚨 EXAMINATION TERMINATED!\nRepeated policy violations recorded (" + reason + "). Your assessment has been permanently locked and auto-submitted.");
+        submitAnswers(null, true);
+      }
+    }
+
+    function renderPalette() {
+      var palette = document.getElementById('paletteButtonsContainer');
+      palette.innerHTML = '';
+      studentQuestions.forEach(function(_, idx) {
+        var btn = document.createElement('div');
+        btn.className = 'palette-btn status-' + questionStatus[idx] + (idx === currentIndex ? ' active-current' : '');
+        btn.innerText = idx + 1;
+        btn.onclick = function() { jumpToQuestion(idx); };
+        palette.appendChild(btn);
+      });
+    }
+
+    function jumpToQuestion(idx) {
+      saveCurrentSelectionIfAny();
+      currentIndex = idx;
+      renderPalette();
+      renderCurrentQuestion();
+    }
+
+    function saveCurrentSelectionIfAny() {
+      var q = studentQuestions[currentIndex];
+      var selected = document.querySelector('input[name="active_opt"]:checked');
+      if (selected) {
+        userAnswers[q.id] = selected.value;
+        questionStatus[currentIndex] = 'answered';
+      }
+    }
+
+    function isArabicText(text) {
+      return /[\u0600-\u06FF]/.test(text);
+    }
+
+    function renderCurrentQuestion() {
+      var q = studentQuestions[currentIndex];
+      document.getElementById('questionCounterBadge').innerText = 'Question ' + (currentIndex + 1) + ' of ' + studentQuestions.length;
+      document.getElementById('questionMarkBadge').innerText = (q.marks || 1) + '.0 Mark';
+      
+      var qTitleElem = document.getElementById('currentQuestionTitle');
+      qTitleElem.innerText = q.question;
+      qTitleElem.className = isArabicText(q.question) ? "fw-bold mb-4 arabic-text" : "fw-bold mb-4 text-start";
+
+      var optsContainer = document.getElementById('currentOptionsList');
+      optsContainer.innerHTML = '';
+
+      var letters = ['A', 'B', 'C', 'D'];
+      q.optionsList.forEach(function(optItem, i) {
+        var isChecked = userAnswers[q.id] === optItem.origKey;
+        var optCard = document.createElement('label');
+        optCard.className = 'option-card' + (isChecked ? ' selected' : '');
+        optCard.innerHTML = '<input type="radio" name="active_opt" value="' + optItem.origKey + '" ' + (isChecked ? 'checked' : '') + ' onchange="onOptionSelect()">' +
+                            '<span class="' + (isArabicText(optItem.text) ? 'arabic-text' : '') + ' w-100"><strong>' + letters[i] + '.</strong> ' + optItem.text + '</span>';
+        optsContainer.appendChild(optCard);
+      });
+
+      document.getElementById('nextSaveBtn').innerText = (currentIndex === studentQuestions.length - 1) ? "Commit Final Submission 🏁" : "Save & Next ➡️";
+      renderPalette();
+    }
+
+    function onOptionSelect() {
+      document.querySelectorAll('.option-card').forEach(function(c) { c.classList.remove('selected'); });
+      var activeRadio = document.querySelector('input[name="active_opt"]:checked');
+      if (activeRadio) activeRadio.closest('.option-card').classList.add('selected');
+    }
+
+    function handleSaveAndNext() {
+      var q = studentQuestions[currentIndex];
+      var selected = document.querySelector('input[name="active_opt"]:checked');
+      if (selected) {
+        userAnswers[q.id] = selected.value;
+        questionStatus[currentIndex] = 'answered';
+      }
+      if (currentIndex < studentQuestions.length - 1) { currentIndex++; renderCurrentQuestion(); }
+      else showOfficialModal();
+    }
+
+    function handleSkipQuestion() {
+      var q = studentQuestions[currentIndex];
+      if (!userAnswers[q.id]) questionStatus[currentIndex] = 'skipped';
+      if (currentIndex < studentQuestions.length - 1) { currentIndex++; renderCurrentQuestion(); }
+      else showOfficialModal();
+    }
+
+    function showOfficialModal() {
+      saveCurrentSelectionIfAny();
+      renderPalette();
+      var answeredCount = Object.keys(userAnswers).length;
+      var skippedCount = studentQuestions.length - answeredCount;
+      document.getElementById('modalTotalQ').innerText = studentQuestions.length;
+      document.getElementById('modalAnsweredQ').innerText = answeredCount;
+      document.getElementById('modalSkippedQ').innerText = skippedCount;
+      document.getElementById('modalReviewBtn').style.display = skippedCount > 0 ? 'inline-block' : 'none';
+      confirmModal.show();
+    }
+
+    function reviewRemainingSkipped() {
+      confirmModal.hide();
+      for (var idx = 0; idx < studentQuestions.length; idx++) {
+        if (questionStatus[idx] !== 'answered') { currentIndex = idx; renderCurrentQuestion(); break; }
+      }
+    }
+
+    function confirmFinalSubmit() {
+      confirmModal.hide();
+      submitAnswers(null, false);
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(function() {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          alert("Session expired! Transmitting assessment records...");
+          submitAnswers(null, false);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      var hrs = Math.floor(timeRemaining / 3600);
+      var mins = Math.floor((timeRemaining % 3600) / 60);
+      var secs = timeRemaining % 60;
+      document.getElementById('timerDisplay').innerText = (hrs < 10 ? '0' : '') + hrs + ':' + (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+    async function submitAnswers(e, isMalpractice) {
+      if (e) e.preventDefault();
+      clearInterval(timerInterval);
+      isExamActive = false;
+      isSubmitted = true;
+
+      document.getElementById('quizContainer').innerHTML = '<div class="card p-5 text-center"><h5 class="fw-bold text-primary">Validating assessment submission with central server...</h5></div>';
+      var res = await callServerAPI("submitExam", { studentData: currentStudent, userAnswers: userAnswers, isMalpractice: isMalpractice || false });
+      showResults(res);
+    }
+
+    function showResults(res) {
+      if (res.error) { alert(res.message); location.reload(); return; }
+
+      document.getElementById('timerContainer').style.display = 'none';
+      document.getElementById('quizContainer').style.display = 'none';
+      document.getElementById('resultContainer').style.display = 'block';
+
+      if (res.isDemo) {
+        document.getElementById('resultStatusBadge').innerText = "Faculty Demo Session";
+        document.getElementById('resultStatusBadge').className = "badge bg-warning text-dark border px-3 py-1 rounded-pill";
+        document.getElementById('resultHeading').innerText = "Faculty Demo Test Completed";
+        document.getElementById('studentDetailsDisplay').innerText = "Verified by Faculty | No grades committed to student register.";
+        document.getElementById('resultFootnote').style.display = 'none';
+        document.getElementById('demoExitBtn').style.display = 'inline-block';
+      } else {
+        document.getElementById('studentDetailsDisplay').innerText = currentStudent.name + ' (CIC: ' + currentStudent.cicNumber + ') | ' + currentStudent.studentClass;
+      }
+
+      document.getElementById('scoreNumber').innerText = res.score + ' / ' + res.maxScore;
+      document.getElementById('percentNumber').innerText = res.percentage;
+
+      if (res.detailedReview && res.detailedReview.length > 0) renderStudentAnswerSheet(res.detailedReview);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStudentAnswerSheet(reviewList) {
+      var container = document.getElementById('candidateReviewContainer');
+      container.innerHTML = '';
+
+      reviewList.forEach(function(item, idx) {
+        var card = document.createElement('div');
+        card.className = 'p-3 mb-3 rounded-3 border ' + (item.isCorrect ? 'border-success bg-light' : 'border-danger bg-light');
+        var headerHtml = '<div class="d-flex justify-content-between align-items-center mb-2">' +
+                         '<span class="fw-bold text-secondary">Question ' + (idx + 1) + ' (' + (item.marks || 1) + ' Marks)</span>' +
+                         '<span class="badge ' + (item.isCorrect ? 'bg-success' : 'bg-danger') + '">' + (item.isCorrect ? '✓ Correct (+' + item.marks + ')' : '✗ Incorrect (0)') + '</span>' +
+                         '</div>' +
+                         '<h6 class="fw-bold mb-3 ' + (isArabicText(item.question) ? 'arabic-text' : '') + '">' + item.question + '</h6>';
+
+        var optionsHtml = '<div class="ps-1">';
+        ['A', 'B', 'C', 'D'].forEach(function(key) {
+          var isChosen = (item.selectedAnswer === key);
+          var isRightAnswer = (item.correctAnswer === key);
+          var badgeText = '';
+          var optStyle = 'padding: 8px 12px; margin-bottom: 6px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff;';
+
+          if (isRightAnswer) {
+            optStyle = 'padding: 8px 12px; margin-bottom: 6px; border-radius: 6px; border: 2px solid #16a34a; background: #dcfce7; font-weight: 600;';
+            badgeText += ' <span class="badge bg-success ms-2">✓ Correct Answer</span>';
+          }
+          if (isChosen && !isRightAnswer) {
+            optStyle = 'padding: 8px 12px; margin-bottom: 6px; border-radius: 6px; border: 2px solid #dc2626; background: #fee2e2; font-weight: 600;';
+            badgeText += ' <span class="badge bg-danger ms-2">✗ Your Choice</span>';
+          } else if (isChosen && isRightAnswer) {
+            badgeText += ' <span class="badge bg-primary ms-2">Your Choice</span>';
+          }
+
+          optionsHtml += '<div style="' + optStyle + '" class="' + (isArabicText(item.options[key]) ? 'arabic-text' : '') + '"><strong>' + key + '.</strong> ' + item.options[key] + badgeText + '</div>';
+        });
+        optionsHtml += '</div>';
+        card.innerHTML = headerHtml + optionsHtml;
+        container.appendChild(card);
+      });
+    }
+
+    // ---------------- ADMIN PANEL LOGIC ----------------
+    function showAdminModal() {
+      document.getElementById('adminLoginErr').style.display = 'none';
+      adminModal.show();
+    }
+
+    async function processAdminLogin() {
+      var u = document.getElementById('adminUser').value.trim();
+      var p = document.getElementById('adminPass').value.trim();
+      var err = document.getElementById('adminLoginErr');
+      var btn = document.getElementById('adminLoginSubmitBtn');
+
+      if (!u || !p) { err.innerText = "Please enter User ID and Password!"; err.style.display = 'block'; return; }
+      err.style.display = 'none';
+      btn.disabled = true; btn.innerText = "Authenticating...";
+
+      var res = await callServerAPI("verifyAdminLogin", { username: u, password: p });
+      if (res && res.success) {
+        adminModal.hide();
+        openAdminDashboard();
+      } else {
+        err.innerText = (res && res.message) ? res.message : "Invalid Credentials!";
+        err.style.display = 'block';
+      }
+      btn.disabled = false; btn.innerText = "Authenticate";
+    }
+
+    function openAdminDashboard() {
+      document.getElementById('mainHeaderCard').style.display = 'none';
+      document.getElementById('studentCard').style.display = 'none';
+      document.getElementById('deactivatedCard').style.display = 'none';
+      document.getElementById('quizContainer').style.display = 'none';
+      document.getElementById('resultContainer').style.display = 'none';
+      document.getElementById('teacherContainer').style.display = 'none';
+      document.getElementById('adminContainer').style.display = 'block';
+
+      updateAdminStatusLabel(isPortalActive);
+      fetchAdminData();
+
+      if (adminAutoSyncTimer) clearInterval(adminAutoSyncTimer);
+      adminAutoSyncTimer = setInterval(function() {
+        if (document.getElementById('adminContainer').style.display === 'block') fetchAdminData(true);
+      }, 10000);
+    }
+
+    function exitAdmin() {
+      if (adminAutoSyncTimer) clearInterval(adminAutoSyncTimer);
+      document.getElementById('adminContainer').style.display = 'none';
+      document.getElementById('mainHeaderCard').style.display = 'block';
+      applyPortalStatusUI(isPortalActive);
+    }
+
+    function updateAdminStatusLabel(active) {
+      isPortalActive = active;
+      var lbl = document.getElementById('adminExamStatusLabel');
+      lbl.innerText = active ? 'ONLINE (Registrations Open)' : 'OFFLINE (Portal Closed)';
+      lbl.className = active ? 'text-success fw-bold' : 'text-danger fw-bold';
+    }
+
+    async function updateExamAccess(statusToSet) {
+      var res = await callServerAPI("toggleExamStatus", { newStatus: statusToSet });
+      updateAdminStatusLabel(res.isActive);
+      alert(res.isActive ? "Portal state set to ONLINE" : "Portal state set to OFFLINE");
+    }
+
+    async function fetchAdminData(isSilent) {
+      var cls = document.getElementById('adminSelectClass').value;
+      document.getElementById('adminTableHeading').innerText = (cls === 'ALL' ? 'All Classes' : cls) + ' - Candidate Records';
+      if (!isSilent) document.getElementById('adminTableBody').innerHTML = '<tr><td colspan="7" class="text-center text-muted">Retrieving candidate records...</td></tr>';
+
+      var data = await callServerAPI("getAdminClassData", { selectedClass: cls });
+      currentAdminClassData = data;
+      document.getElementById('adminSubCount').innerText = data.length;
+      var tbody = document.getElementById('adminTableBody');
+
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No candidate submissions recorded</td></tr>';
+        return;
+      }
+
+      var rows = '';
+      data.forEach(function(item) {
+        var isTerminated = item.status && item.status.indexOf("Terminated") !== -1;
+        var statusBadge = isTerminated ? '<span class="badge bg-danger">Violation Terminated</span>' : '<span class="badge bg-success">Standard Submission</span>';
+        rows += '<tr>' +
+                '<td><strong>' + item.cicNumber + '</strong></td>' +
+                '<td>' + item.name + '</td>' +
+                '<td><span class="badge bg-light text-dark border">' + item.studentClass + '</span></td>' +
+                '<td><span class="badge bg-primary fs-6">' + item.score + ' / ' + item.maxScore + '</span></td>' +
+                '<td>' + statusBadge + '</td>' +
+                '<td class="small text-secondary">' + item.timestamp + '</td>' +
+                '<td class="text-center"><button class="btn btn-warning btn-sm fw-bold shadow-sm" onclick="grantReExam(\'' + item.cicNumber + '\', \'' + item.name + '\', \'' + item.studentClass + '\')">Grant Re-exam</button></td>' +
+                '</tr>';
+      });
+      tbody.innerHTML = rows;
+    }
+
+    async function grantReExam(cicNumber, studentName, studentClass) {
+      var cls = studentClass || document.getElementById('adminSelectClass').value;
+      if (!confirm("Authorize special permission for " + studentName + " (CIC: " + cicNumber + ")?")) return;
+
+      var res = await callServerAPI("grantReExamPermission", { cicNumber: cicNumber, selectedClass: cls });
+      alert(res.message);
+      if (res.success) fetchAdminData();
+    }
+
+    async function downloadTodayFullResultCSV() {
+      var todayData = await callServerAPI("getTodayFullSubmissions");
+      if (!todayData || todayData.length === 0) { alert("No exam submissions recorded for today yet!"); return; }
+
+      var csvContent = "data:text/csv;charset=utf-8,CIC Number,Candidate Name,Class,Score,Total Marks,Percentage,Status,Submission Time\r\n";
+      todayData.forEach(function(s) {
+        csvContent += '"' + s.cicNumber + '","' + s.name + '","' + s.studentClass + '","' + s.score + '","' + s.maxScore + '","' + s.percentage + '","' + s.status + '","' + s.timestamp + '"\r\n';
+      });
+      var link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "Wafy_Exam_Today_Results.csv");
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+
+    function downloadClassMarklistCSV() {
+      var cls = document.getElementById('adminSelectClass').value;
+      if (!currentAdminClassData || currentAdminClassData.length === 0) { alert("No submissions available to export"); return; }
+
+      var csvContent = "data:text/csv;charset=utf-8,CIC Number,Candidate Name,Class,Score,Total Marks,Percentage,Status,Timestamp\r\n";
+      currentAdminClassData.forEach(function(s) {
+        csvContent += '"' + s.cicNumber + '","' + s.name + '","' + s.studentClass + '","' + s.score + '","' + s.maxScore + '","' + s.percentage + '","' + s.status + '","' + s.timestamp + '"\r\n';
+      });
+      var link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", (cls === 'ALL' ? 'All_Classes' : cls) + "_Marklist.csv");
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+
+    function prepareMergedAnswerSheets() {
+      if (!currentAdminClassData || currentAdminClassData.length === 0) { alert("No submissions available"); return; }
+      var printArea = document.getElementById('mergedPrintContainer');
+      printArea.innerHTML = '';
+
+      currentAdminClassData.forEach(function(s) {
+        var sheetHTML = '<div class="card p-4 mb-4 page-break"><div class="d-flex justify-content-between border-bottom pb-2 mb-3"><div><h4 class="fw-bold mb-0 text-primary">' + s.name + '</h4><span class="text-muted">CIC: <strong>' + s.cicNumber + '</strong> | ' + s.studentClass + '</span></div><div class="text-end"><h5 class="fw-bold text-success mb-0">Score: ' + s.score + ' / ' + s.maxScore + '</h5><span class="badge bg-secondary">' + s.percentage + '</span></div></div>';
+        s.answersJSON.forEach(function(ans, aIndex) {
+          var optsHTML = '';
+          ['A', 'B', 'C', 'D'].forEach(function(opt) {
+            var badge = (opt === ans.correctAnswer) ? '<b class="text-success">[Correct]</b>' : '';
+            if (opt === ans.selectedAnswer) badge += ans.isCorrect ? ' <b class="text-success">[Selected]</b>' : ' <b class="text-danger">[Selected]</b>';
+            optsHTML += '<div style="font-size: 14px;"><strong>' + opt + '.</strong> ' + ans.options[opt] + ' ' + badge + '</div>';
+          });
+          sheetHTML += '<div class="mb-3 p-2 rounded" style="border: 1px solid #ccc;"><div class="fw-semibold">' + (aIndex + 1) + '. ' + ans.question + '</div><div class="mt-2 ps-2">' + optsHTML + '</div></div>';
+        });
+        sheetHTML += '</div>';
+        printArea.innerHTML += sheetHTML;
+      });
+
+      printArea.style.display = 'block';
+      window.print();
+      printArea.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
